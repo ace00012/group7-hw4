@@ -1,5 +1,5 @@
 # 👋 HomeWork 4
-Practice with linked-lists. Updating a bowling app. 
+Practice with linked-lists. Updating a bowling app.   
 
 # 🤓 Assignment overview and learning outcomes
 In this assignment, we are going to apply what we have been learning. We will be updating an existing bowling application. 🚀
