@@ -27,7 +27,7 @@ int main(int argc, char * argv[])
 	try {
 		num_players = stoi(argv[0]);
 	} catch(const invalid_argument&) {
-		cout << "Usage: ./a.out <num_players>";
+		cout << "Usage: ./a.out <num_players>" << endl;
 		exit(0);
 	}
 	
