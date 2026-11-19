@@ -24,7 +24,7 @@ int main(int argc, char * argv[])
 {
 	// get number of players input
 	int num_players;
-	if(sizeof(argv) / sizeof(argv[0] != 1) {
+	if(sizeof(argv) / sizeof(argv[0]) != 1) {
 		cout << "Usage: ./a.out <num_players>" << endl;
 		exit(0);
 	}
