@@ -26,8 +26,9 @@ int main(int argc, char * argv[])
 	int num_players;
 	try {
 		num_players = stoi(argv[0]);
-	} catch {
+	} catch(const invalid_argument&) {
 		cout << "Usage: ./a.out <num_players>";
+		exit(0);
 	}
 	
 	//make frames
