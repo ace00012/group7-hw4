@@ -20,8 +20,16 @@ int current_game_total(Bowling_Frame * first_frame)
 	return game_total;	
 }
 
-int main()
+int main(int argc, char * argv[])
 {
+	// get number of players input
+	int num_players;
+	try {
+		num_players = stoi(argv[0]);
+	} catch {
+		cout << "Usage: ./a.out <num_players>";
+	}
+	
 	//make frames
 	Bowling_Frame * f1 = new Bowling_Frame(1);
 	Bowling_Frame * f2 = new Bowling_Frame(2);
