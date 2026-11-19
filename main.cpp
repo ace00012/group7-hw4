@@ -25,7 +25,7 @@ int main(int argc, char * argv[])
 	// get number of players input
 	int num_players;
 	try {
-		num_players = stoi(argv[0]);
+		num_players = stoi(argv[1]);
 	} catch(const invalid_argument&) {
 		cout << "Usage: ./a.out <num_players>" << endl;
 		exit(0);
