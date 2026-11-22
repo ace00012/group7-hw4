@@ -11,7 +11,6 @@ int current_game_total(Bowling_Frame * first_frame)
 {
 	Bowling_Frame * temp = first_frame;
 	int game_total = 0;
-	int temp_total = 0;
 	while(temp)
 	{
 		game_total += temp->frame_score();
@@ -29,6 +28,11 @@ int main(int argc, char * argv[])
 	} catch(const logic_error&) {
 		cout << "Usage: ./a.out <num_players>" << endl;
 		exit(0);
+	}
+	if (num_players <= 0)
+	{
+		cout << "Error: Number of players must be greater than 0." << endl;
+		return 1;
 	}
 	
 	//make frames
