@@ -2,3 +2,5 @@ work split
 
 if you want, I can take care of the main.cpp bowl framing and organizing the print logic for the array and dynamic doubly linked list if you want to take care of the 
 adding strike and spare bonus math in update_scores(), and handling extra rolls/bonuses on the 9th and 10th frames so frame_score() and current_game_total() come out right?
+
+Sounds good to me!
