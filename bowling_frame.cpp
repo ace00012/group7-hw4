@@ -79,7 +79,7 @@ void Bowling_Frame::update_scores()
 	if(strike_ || spare_) {
 		if(next_frame_) {
 			// strike or spare, add points from next roll
-			score1_ += next_frame_->score1;
+			score1_ += next_frame_->score1_;
 
 			// add second bonus for strikes
 			if(strike_ && next_frame_->strike_) {
