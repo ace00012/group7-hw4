@@ -76,7 +76,7 @@ int main(int argc, char * argv[])
 		while (print_current_frame != nullptr)
 		{
 			cout << "Frame " << print_current_frame->frame_num() << ": " << endl
-				<< "	Score 1: " << print_current_frame->score1() << endl;
+				<< "	Score 1: " << print_current_frame->score1() << endl
 				<< "	Score 2: " << print_current_frame->score2() << endl;
 			print_current_frame = print_current_frame->next_frame();
 		}
