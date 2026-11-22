@@ -4,3 +4,5 @@ if you want, I can take care of the main.cpp bowl framing and organizing the pri
 adding strike and spare bonus math in update_scores(), and handling extra rolls/bonuses on the 9th and 10th frames so frame_score() and current_game_total() come out right?
 
 Sounds good to me!
+
+ok, i finished my portion. and the loop should print and then we need to make sure it aligns with the work and we are done
