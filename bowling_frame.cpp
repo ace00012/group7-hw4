@@ -91,7 +91,7 @@ void Bowling_Frame::update_scores()
 				}
 			} else if(strike_ && (score1_ == 10 + next_frame_->score1_)) {
 				// next frame is not a strike, so add roll_one_ and roll_two_
-				score1_ += next_frame_->next_frame_->score2_;
+				score1_ += next_frame_->score2_;
 			}
 		} else {
 			// at last frame, give bonus rolls
