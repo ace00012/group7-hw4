@@ -25,7 +25,7 @@ int main(int argc, char * argv[])
 	if (argc < 2)
 	{
 		cout << "Error: Please provide the number of players within command line." << endl;
-		return 1;
+		exit(0);
 	}
 
 	// get number of players input
@@ -39,7 +39,7 @@ int main(int argc, char * argv[])
 	if (num_players <= 0)
 	{
 		cout << "Error: Number of players must be greater than 0." << endl;
-		return 1;
+		exit(0);
 	}
 	
 	//Print the number of players for the program
