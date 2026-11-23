@@ -8,3 +8,5 @@ Sounds good to me!
 ok, i finished my portion. and the loop should print and then we need to make sure it aligns with the work and we are done
 
 Bonus points & rolls are done. All that is needed is to correct the outputs, it only shows results for player one
+
+I fixed the outputs and tested it. I went and fixed bonus as it was adding it to score 2 and overfilling its math, but there may still be an issue with the extra rolls being added to the overall output, but otherwise it is working.
