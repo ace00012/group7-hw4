@@ -84,12 +84,12 @@ void Bowling_Frame::update_scores()
 			}
 
 			// add second bonus for strikes
-			if(strike_ && next_frame_->strike_ && (score1_ == 10 + next_frame_->score1_)) {
+			if(strike_ && next_frame_->strike_ && (score1_ <= 10 + next_frame_->score1_)) {
 				// next frame is a strike, so add roll_one_ from frame after next
 				if(next_frame_->next_frame_) {
 					score1_ += next_frame_->next_frame_->score1_;
 				}
-			} else if(strike_ && (score1_ == 10 + next_frame_->score1_)) {
+			} else if(strike_ && (score1_ <= 10 + next_frame_->score1_)) {
 				// next frame is not a strike, so add roll_one_ and roll_two_
 				score1_ += next_frame_->score2_;
 			}
