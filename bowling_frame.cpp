@@ -111,6 +111,9 @@ void Bowling_Frame::update_scores()
 			
 			// spare: points for one bonus roll
 			if(spare_ && score1_ + score2_ == 10)  score2_ +=  dist10(rng);
+
+			// add bonus points to frame 9 if applicable
+			if(prev_frame_->strike_ || prev_frame_->spare_) prev_frame_->score2_ += score2_;
 		}
 	}
 
