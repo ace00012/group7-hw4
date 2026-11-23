@@ -6,3 +6,5 @@ adding strike and spare bonus math in update_scores(), and handling extra rolls/
 Sounds good to me!
 
 ok, i finished my portion. and the loop should print and then we need to make sure it aligns with the work and we are done
+
+Bonus points & rolls are done. All that is needed is to correct the outputs, it only shows results for player one
