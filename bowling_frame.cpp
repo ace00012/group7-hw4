@@ -99,8 +99,9 @@ void Bowling_Frame::update_scores()
 			// strike: add points for two bonus rolls if not already added
 			if(strike_ && score2_ == 0) {
 				score2_ +=  10;//dist10(rng);
+				
 				// add bonus points to frame 9 if applicable
-				if((prev_frame_->strike_ || prev_frame_->spare_) && prev_frame_->score2_ == score1_) prev_frame_->score2_ += score2_;
+				if((prev_frame_->strike_ || prev_frame_->spare_) && prev_frame_->score2_ != 10 + score2_) prev_frame_->score2_ += 10 + score2_;
 				
 				// if second strike, pins reset & another set of 10 can be set
 				if(score2_ == 10) {
