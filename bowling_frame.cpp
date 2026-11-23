@@ -95,7 +95,11 @@ void Bowling_Frame::update_scores()
 			}
 		} else {
 			// at last frame, give bonus rolls
-			
+
+			// strike: add points for two bonus rolls if not already added
+			if(strike_ && score1_ == 10) score1_ +=  dist10(rng) +  dist10(rng);
+			// spare: points for one bonus roll
+			if(spare_ && score1_ == 10)  score1_ +=  dist10(rng);
 		}
 	}
 
