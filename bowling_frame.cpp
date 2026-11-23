@@ -60,7 +60,7 @@ void Bowling_Frame::update_scores()
 
 	if (!roll_one_)
 	{
-		score1_ = 0;//dist10(rng);
+		score1_ = dist10(rng);
 		roll_one_ = true;
 
 		if(score1_ == 10) strike_ = true; 
@@ -68,7 +68,7 @@ void Bowling_Frame::update_scores()
 	else if ( !strike_ && !roll_two_ ) 	
 	{
 		std::uniform_int_distribution<std::mt19937::result_type> distX(0,10 - score1_);
-		score2_ = 10;//distX(rng); 
+		score2_ = distX(rng); 
 		roll_two_ = true;
 
 		if ((score1_ + score2_) == 10) spare_ = true;
@@ -98,14 +98,14 @@ void Bowling_Frame::update_scores()
 
 			// strike: add points for two bonus rolls if not already added
 			if(strike_ && score2_ == 0) {
-				score2_ +=  10;//dist10(rng);
+				score2_ +=  dist10(rng);
 				
 				// add bonus points to frame 9 if applicable
 				if((prev_frame_->strike_ || prev_frame_->spare_) && prev_frame_->score2_ != 10 + score2_) prev_frame_->score2_ += 10 + score2_;
 				
 				// if second strike, pins reset & another set of 10 can be set
 				if(score2_ == 10) {
-					 score2_ +=  10;//dist10(rng);
+					 score2_ +=  dist10(rng);
 				} else {
 					// no second strike, do not reset pins
 					std::uniform_int_distribution<std::mt19937::result_type> distX(0,10 - score2_);
