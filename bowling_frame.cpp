@@ -60,7 +60,7 @@ void Bowling_Frame::update_scores()
 
 	if (!roll_one_)
 	{
-		score1_ = 10// dist10(rng);
+		score1_ = 10;// dist10(rng);
 		roll_one_ = true;
 
 		if(score1_ == 10) strike_ = true; 
