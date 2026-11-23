@@ -60,7 +60,7 @@ void Bowling_Frame::update_scores()
 
 	if (!roll_one_)
 	{
-		score1_ = 10;// dist10(rng);
+		score1_ = 0;//dist10(rng);
 		roll_one_ = true;
 
 		if(score1_ == 10) strike_ = true; 
@@ -68,7 +68,7 @@ void Bowling_Frame::update_scores()
 	else if ( !strike_ && !roll_two_ ) 	
 	{
 		std::uniform_int_distribution<std::mt19937::result_type> distX(0,10 - score1_);
-		score2_ = distX(rng); 
+		score2_ = 10;//distX(rng); 
 		roll_two_ = true;
 
 		if ((score1_ + score2_) == 10) spare_ = true;
