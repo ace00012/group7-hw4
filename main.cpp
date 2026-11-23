@@ -82,7 +82,7 @@ int main(int argc, char * argv[])
 		}
 
 		cout << "Total Game Score for Player " << (p + 1) << ": " << current_game_total(player_frames[p]) << endl;
-
+	}
 		for (int p = 0; p < num_players; ++p)
 		{
 			Bowling_Frame * current_frame = player_frames[p];
@@ -97,7 +97,7 @@ int main(int argc, char * argv[])
 		}
 		delete[] player_frames; //delete the dynamic array of Bowling_Frame pointers to free the memory allocated for it
 		return 0;
-	}
+}
 
 // Bracketed this out to keep as a reference for later, but not needed for the final program when creating the dynamic array
 //	//make frames
@@ -152,4 +152,4 @@ int main(int argc, char * argv[])
 //		traverse = traverse->next_frame();
 //	}
 //
-}
+

@@ -12,8 +12,9 @@ Bowling_Frame::Bowling_Frame(int fnum)
 	spare_ = false;
 	frame_num_ = fnum;
 	frame_score_ = 0;
-	bool roll_one_ = false;
-	bool roll_two_ = false;
+	roll_one_ = false;
+	roll_two_ = false;
+	total_score_ = 0;
 
 	next_frame_ = NULL;
 	prev_frame_ = NULL;
@@ -76,49 +77,51 @@ void Bowling_Frame::update_scores()
 	else if (next_frame_) 	next_frame_->update_scores();
 
 	// bonus point calculation
+	int bonus = 0;
 	if(strike_ || spare_) {
 		if(next_frame_) {
 			// strike or spare, add points from next roll if not already added
 			if(score1_ + score2_ == 10) {
-				score2_ += next_frame_->score1_;
+				bonus += next_frame_->score1_;
 			}
 
 			// add second bonus for strikes
 			if(strike_ && next_frame_->strike_ && (score2_ == next_frame_->score1_)) {
 				// next frame is a strike, so add roll_one_ from frame after next
 				if(next_frame_->next_frame_) {
-					score2_ += next_frame_->next_frame_->score1_;
+					bonus += next_frame_->next_frame_->score1_;
 				}
 			} else if(strike_ && (score2_ == next_frame_->score1_)) {
 				// next frame is not a strike, so add roll_one_ and roll_two_
-				score2_ += next_frame_->score2_;
+				bonus += next_frame_->score2_;
 			}
 		} else {
 			// at last frame, give bonus rolls
 
 			// strike: add points for two bonus rolls if not already added
 			if(strike_ && score2_ == 0) {
-				score2_ +=  dist10(rng);
+				int b1 = dist10(rng);
+				bonus += b1;
 				
 				// add bonus points to frame 9 if applicable
-				if((prev_frame_->strike_ || prev_frame_->spare_) && prev_frame_->score2_ != 10 + score2_) prev_frame_->score2_ += 10 + score2_;
+				if(prev_frame_ && (prev_frame_->strike_ || prev_frame_->spare_) && prev_frame_->score2_ != 10 + score2_) prev_frame_->score2_ += 10 + score2_;
 				
 				// if second strike, pins reset & another set of 10 can be set
-				if(score2_ == 10) {
-					 score2_ +=  dist10(rng);
+				if(b1 == 10) {
+					 bonus +=  dist10(rng);
 				} else {
 					// no second strike, do not reset pins
 					std::uniform_int_distribution<std::mt19937::result_type> distX(0,10 - score2_);
-					score2_ += distX(rng);
+					bonus += distX(rng);
 				}
 			}
 			
 			// spare: points for one bonus roll
-			if(spare_ && score1_ + score2_ == 10)  score2_ +=  dist10(rng);
+			if(spare_ && score1_ + score2_ == 10)  bonus +=  dist10(rng);
 		}
 	}
 
-	frame_score_ = score1_ + score2_;
+	frame_score_ = score1_ + score2_ + bonus;;
 }
 
 
